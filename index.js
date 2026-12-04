@@ -22,6 +22,9 @@ app.use(express.static('public'));
 const homeRoutes = require('./routes/homeRoutes');
 app.use('/', homeRoutes);
 
+const haberRoutes = require('./routes/haberRoutes');
+app.use('/haberler', haberRoutes);
+
 app.listen(PORT, () => {
   console.log(`Sunucu çalışıyor: http://localhost:${PORT}`);
 });

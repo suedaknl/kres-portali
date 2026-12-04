@@ -1,0 +1,45 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<!-- Sayfa başlığı -->
+<div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-2 text-white animated slideInDown mb-4">Haberler</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Haberler</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Haber listesi -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <%# Hiç haber yoksa bilgi mesajı göster %>
+            <% if (haberler.length === 0) { %>
+                <p class="text-center">Henüz haber eklenmemiş.</p>
+            <% } %>
+
+            <%# Controller'dan gelen her haber için bir kart oluştur %>
+            <% haberler.forEach(haber => { %>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="bg-light rounded p-4 h-100 d-flex flex-column">
+                        <small class="text-primary mb-2">
+                            <i class="fa fa-calendar-alt me-2"></i><%= haber.createdAt.toLocaleDateString('tr-TR') %>
+                        </small>
+                        <h3 class="mb-3"><%= haber.baslik %></h3>
+                        <p class="flex-grow-1"><%= haber.ozet %></p>
+                        <a href="/haberler/<%= haber.slug %>" class="btn btn-primary rounded-pill px-4 align-self-start">Devamını Oku</a>
+                    </div>
+                </div>
+            <% }) %>
+
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

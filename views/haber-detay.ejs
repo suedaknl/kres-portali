@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-4 text-white animated slideInDown mb-4"><%= haber.baslik %></h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="/haberler">Haberler</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page"><%= haber.baslik %></li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-xxl py-5">
+    <div class="container" style="max-width: 800px;">
+        <small class="text-primary">
+            <i class="fa fa-calendar-alt me-2"></i><%= haber.createdAt.toLocaleDateString('tr-TR') %>
+        </small>
+        <p class="fs-5 mt-3"><%= haber.icerik %></p>
+        <a href="/haberler" class="btn btn-primary rounded-pill px-4 mt-4">
+            <i class="fa fa-arrow-left me-2"></i>Tüm Haberler
+        </a>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
