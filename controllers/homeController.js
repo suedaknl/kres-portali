@@ -1,5 +1,5 @@
 // req: gelen istek (request), res: göndereceğimiz cevap (response)
 exports.anasayfa = (req, res) => {
-  // views klasöründeki anasayfa.ejs dosyasını göster ve ona "baslik" verisini gönder
-  res.render('anasayfa', { baslik: 'Minik Adımlar Kreşi' });
+  // baslik: sekme başlığı, aktif: menüde hangi linkin seçili görüneceği
+  res.render('anasayfa', { baslik: 'Ana Sayfa', aktif: 'anasayfa' });
 };

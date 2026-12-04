@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0">
+    <a href="/" class="navbar-brand">
+        <h1 class="m-0 text-primary"><i class="fa fa-book-reader me-3"></i>Minik Adımlar</h1>
+    </a>
+
+    <!-- Mobilde görünen menü butonu (hamburger) -->
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav mx-auto">
+            <!-- aktif değişkeni hangi sayfadaysak onu verir; o linke 'active' sınıfı eklenir -->
+            <a href="/" class="nav-item nav-link <%= aktif === 'anasayfa' ? 'active' : '' %>">Ana Sayfa</a>
+            <a href="/hakkimizda" class="nav-item nav-link <%= aktif === 'hakkimizda' ? 'active' : '' %>">Hakkımızda</a>
+            <a href="/siniflar" class="nav-item nav-link <%= aktif === 'siniflar' ? 'active' : '' %>">Sınıflarımız</a>
+            <a href="/haberler" class="nav-item nav-link <%= aktif === 'haberler' ? 'active' : '' %>">Haberler</a>
+            <a href="/galeri" class="nav-item nav-link <%= aktif === 'galeri' ? 'active' : '' %>">Galeri</a>
+            <a href="/iletisim" class="nav-item nav-link <%= aktif === 'iletisim' ? 'active' : '' %>">İletişim</a>
+        </div>
+        <a href="/giris" class="btn btn-primary rounded-pill px-3 d-none d-lg-block">Veli Girişi<i class="fa fa-arrow-right ms-3"></i></a>
+    </div>
+</nav>

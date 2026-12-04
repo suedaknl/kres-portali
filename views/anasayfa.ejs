@@ -1,12 +1,177 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <title><%= baslik %></title>
-</head>
-<body>
-  <!-- <%= %> içine yazılan değer controller'dan gelir -->
-  <h1><%= baslik %></h1>
-  <p>Sitemiz yapım aşamasında 🎈</p>
-</body>
-</html>
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<!-- Slider -->
+<div class="container-fluid p-0 mb-5">
+    <div class="owl-carousel header-carousel position-relative">
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/img/carousel-1.jpg" alt="">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .2);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h1 class="display-2 text-white animated slideInDown mb-4">Çocuğunuz İçin En Güzel Başlangıç</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Sevgi, oyun ve keşifle dolu bir ortamda minik adımlarla büyük öğrenmeler.</p>
+                            <a href="/hakkimizda" class="btn btn-primary rounded-pill py-sm-3 px-sm-5 me-3 animated slideInLeft">Bizi Tanıyın</a>
+                            <a href="/siniflar" class="btn btn-dark rounded-pill py-sm-3 px-sm-5 animated slideInRight">Sınıflarımız</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/img/carousel-2.jpg" alt="">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .2);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h1 class="display-2 text-white animated slideInDown mb-4">Güvenle Büyüyen Mutlu Çocuklar</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Veli portalımız sayesinde çocuğunuzun gününü fotoğraflarla takip edin.</p>
+                            <a href="/giris" class="btn btn-primary rounded-pill py-sm-3 px-sm-5 me-3 animated slideInLeft">Veli Girişi</a>
+                            <a href="/iletisim" class="btn btn-dark rounded-pill py-sm-3 px-sm-5 animated slideInRight">İletişim</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Olanaklarımız -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Olanaklarımız</h1>
+            <p>Çocuklarımızın güvenle öğrenip eğlenebilmesi için her detayı düşündük.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="facility-item">
+                    <div class="facility-icon bg-primary">
+                        <span class="bg-primary"></span><i class="fa fa-bus-alt fa-3x text-primary"></i><span class="bg-primary"></span>
+                    </div>
+                    <div class="facility-text bg-primary">
+                        <h3 class="text-primary mb-3">Servis</h3>
+                        <p class="mb-0">Evden kreşe güvenli ve rehber öğretmen eşliğinde ulaşım</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="facility-item">
+                    <div class="facility-icon bg-success">
+                        <span class="bg-success"></span><i class="fa fa-futbol fa-3x text-success"></i><span class="bg-success"></span>
+                    </div>
+                    <div class="facility-text bg-success">
+                        <h3 class="text-success mb-3">Oyun Alanı</h3>
+                        <p class="mb-0">Açık ve kapalı, yaşa uygun güvenli oyun alanları</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="facility-item">
+                    <div class="facility-icon bg-warning">
+                        <span class="bg-warning"></span><i class="fa fa-home fa-3x text-warning"></i><span class="bg-warning"></span>
+                    </div>
+                    <div class="facility-text bg-warning">
+                        <h3 class="text-warning mb-3">Sağlıklı Beslenme</h3>
+                        <p class="mb-0">Diyetisyen onaylı, kendi mutfağımızda hazırlanan menüler</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                <div class="facility-item">
+                    <div class="facility-icon bg-info">
+                        <span class="bg-info"></span><i class="fa fa-chalkboard-teacher fa-3x text-info"></i><span class="bg-info"></span>
+                    </div>
+                    <div class="facility-text bg-info">
+                        <h3 class="text-info mb-3">Eğlenceli Öğrenme</h3>
+                        <p class="mb-0">Oyun temelli eğitimle merak eden ve keşfeden çocuklar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hakkımızda -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <h1 class="mb-4">Minik Adımlar'ı Tanıyın</h1>
+                <p>Kreşimizde her çocuğun kendi hızında, sevgi ve güven dolu bir ortamda gelişmesini önemsiyoruz.</p>
+                <p class="mb-4">Deneyimli öğretmen kadromuz, oyun temelli eğitim programımız ve veli portalımız ile çocuğunuzun her gününden haberdar olursunuz.</p>
+                <a class="btn btn-primary rounded-pill py-3 px-5" href="/hakkimizda">Devamını Oku</a>
+            </div>
+            <div class="col-lg-6 about-img wow fadeInUp" data-wow-delay="0.5s">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <img class="img-fluid w-75 rounded-circle bg-light p-3" src="/img/about-1.jpg" alt="">
+                    </div>
+                    <div class="col-6 text-start" style="margin-top: -150px;">
+                        <img class="img-fluid w-100 rounded-circle bg-light p-3" src="/img/about-2.jpg" alt="">
+                    </div>
+                    <div class="col-6 text-end" style="margin-top: -150px;">
+                        <img class="img-fluid w-100 rounded-circle bg-light p-3" src="/img/about-3.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sınıflarımız -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Sınıflarımız</h1>
+            <p>Her yaş grubuna özel hazırlanmış eğitim programları.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="/img/classes-1.jpg" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="/siniflar">Minikler</a>
+                        <div class="row g-1">
+                            <div class="col-6"><div class="border-top border-3 border-primary pt-2"><h6 class="text-primary mb-1">Yaş:</h6><small>2-3 yaş</small></div></div>
+                            <div class="col-6"><div class="border-top border-3 border-success pt-2"><h6 class="text-success mb-1">Kontenjan:</h6><small>12 çocuk</small></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="/img/classes-2.jpg" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="/siniflar">Kelebekler</a>
+                        <div class="row g-1">
+                            <div class="col-6"><div class="border-top border-3 border-primary pt-2"><h6 class="text-primary mb-1">Yaş:</h6><small>3-4 yaş</small></div></div>
+                            <div class="col-6"><div class="border-top border-3 border-success pt-2"><h6 class="text-success mb-1">Kontenjan:</h6><small>15 çocuk</small></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="/img/classes-3.jpg" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <a class="d-block text-center h3 mt-3 mb-4" href="/siniflar">Yıldızlar</a>
+                        <div class="row g-1">
+                            <div class="col-6"><div class="border-top border-3 border-primary pt-2"><h6 class="text-primary mb-1">Yaş:</h6><small>4-6 yaş</small></div></div>
+                            <div class="col-6"><div class="border-top border-3 border-success pt-2"><h6 class="text-success mb-1">Kontenjan:</h6><small>18 çocuk</small></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
