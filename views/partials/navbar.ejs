@@ -17,7 +17,35 @@
             <a href="/haberler" class="nav-item nav-link <%= aktif === 'haberler' ? 'active' : '' %>">Haberler</a>
             <a href="/galeri" class="nav-item nav-link <%= aktif === 'galeri' ? 'active' : '' %>">Galeri</a>
             <a href="/iletisim" class="nav-item nav-link <%= aktif === 'iletisim' ? 'active' : '' %>">İletişim</a>
+
+            <%# Sağdaki butonlar mobilde gizli (d-none d-lg-flex), o yüzden mobil için menünün içine de ekliyoruz %>
+            <%# d-lg-none: büyük ekranda gizle, sadece mobilde göster %>
+            <% if (kullanici) { %>
+                <a href="<%= kullanici.rol === 'veli' ? '/veli' : '/admin' %>" class="nav-item nav-link d-lg-none">
+                    <i class="fa fa-user me-2"></i><%= kullanici.adSoyad %>
+                </a>
+                <a href="/auth/cikis" class="nav-item nav-link d-lg-none">
+                    <i class="fa fa-sign-out-alt me-2"></i>Çıkış Yap
+                </a>
+            <% } else { %>
+                <a href="/auth/giris" class="nav-item nav-link d-lg-none <%= aktif === 'giris' ? 'active' : '' %>">Giriş Yap</a>
+            <% } %>
         </div>
-        <a href="/giris" class="btn btn-primary rounded-pill px-3 d-none d-lg-block">Veli Girişi<i class="fa fa-arrow-right ms-3"></i></a>
+
+        <%# kullanici değişkeni middleware/locals.js'ten geliyor; giriş yapılmamışsa null %>
+        <% if (kullanici) { %>
+            <%# Giriş yapılmışsa: kişinin adı (paneline gider) ve çıkış butonu %>
+            <div class="d-none d-lg-flex align-items-center">
+                <a href="<%= kullanici.rol === 'veli' ? '/veli' : '/admin' %>" class="btn btn-primary rounded-pill px-3 me-2">
+                    <i class="fa fa-user me-2"></i><%= kullanici.adSoyad %>
+                </a>
+                <a href="/auth/cikis" class="btn btn-dark rounded-pill px-3" title="Çıkış Yap">
+                    <i class="fa fa-sign-out-alt"></i>
+                </a>
+            </div>
+        <% } else { %>
+            <%# Giriş yapılmamışsa: giriş butonu %>
+            <a href="/auth/giris" class="btn btn-primary rounded-pill px-3 d-none d-lg-block">Giriş Yap<i class="fa fa-arrow-right ms-3"></i></a>
+        <% } %>
     </div>
 </nav>

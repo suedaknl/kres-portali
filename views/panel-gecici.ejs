@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<div class="container-xxl py-5">
+    <div class="container text-center">
+        <h1 class="mb-3"><%= baslik %></h1>
+        <% if (kullanici) { %>
+            <p class="fs-5">Hoş geldin, <strong><%= kullanici.adSoyad %></strong></p>
+            <p>Rolün: <span class="badge bg-primary"><%= kullanici.rol %></span></p>
+            <a href="/auth/cikis" class="btn btn-dark rounded-pill px-4">Çıkış Yap</a>
+        <% } else { %>
+            <p class="fs-5 text-danger">Giriş yapmadın, ama bu sayfayı görebiliyorsun! 😱</p>
+        <% } %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
