@@ -1,6 +1,7 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Haber = require('./models/Haber');
+const Kullanici = require('./models/Kullanici');
 
 const ornekHaberler = [
   {
@@ -23,20 +24,35 @@ const ornekHaberler = [
   }
 ];
 
+// Test kullanıcıları. Şifreler burada düz yazılı ama
+// Kullanici modelindeki pre('save') hook'u bunları kaydetmeden önce hash'liyor
+const ornekKullanicilar = [
+  { adSoyad: 'Kreş Yöneticisi', email: 'yonetici@minikadimlar.com', sifre: 'Yonetici123', rol: 'yonetici' },
+  { adSoyad: 'Ayşe Öğretmen',   email: 'ogretmen@minikadimlar.com', sifre: 'Ogretmen123', rol: 'ogretmen' },
+  { adSoyad: 'Mehmet Veli',     email: 'veli@minikadimlar.com',     sifre: 'Veli123',     rol: 'veli' }
+];
+
 const calistir = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
-    await Haber.deleteMany({}); // önceki örnek verileri temizle
 
+    // Önceki örnek verileri temizle
+    await Haber.deleteMany({});
+    await Kullanici.deleteMany({});
+
+    // create, modeldeki hook'ları çalıştırır (slug üretme, şifre hash'leme)
     for (const haber of ornekHaberler) {
-      await Haber.create(haber); // create, slug hook'unu da çalıştırır
+      await Haber.create(haber);
+    }
+    for (const kullanici of ornekKullanicilar) {
+      await Kullanici.create(kullanici);
     }
 
-    console.log(`${ornekHaberler.length} haber eklendi ✅`);
+    console.log(`${ornekHaberler.length} haber ve ${ornekKullanicilar.length} kullanıcı eklendi ✅`);
   } catch (hata) {
     console.error('Hata:', hata.message);
   } finally {
-    await mongoose.disconnect(); // iş bitince bağlantıyı kapat
+    await mongoose.disconnect();
   }
 };
 
