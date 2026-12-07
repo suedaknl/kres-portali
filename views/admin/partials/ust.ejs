@@ -1,0 +1,49 @@
+<%# Panel sayfalarının üst kısmı: head, yan menü ve üst bar %>
+<%# head + sidebar + right-top-menu partial'larının birleşmiş hâli %>
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title><%= baslik %> | Yönetim Paneli</title>
+    <link href="/img/favicon.ico" rel="icon">
+
+    <!-- İkonlar (sitedekiyle aynı Font Awesome) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- simple-sidebar template stili (içinde Bootstrap da var) -->
+    <link href="/panel/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Yan menü -->
+        <%- include('sidebar') %>
+
+        <!-- Sayfa içeriği -->
+        <div id="page-content-wrapper">
+            <!-- Üst bar -->
+            <nav class="navbar navbar-light bg-light border-bottom">
+                <div class="container-fluid">
+                    <%# sidebarToggle: template'in scripts.js dosyası bu id'ye bakıp yan menüyü açıp kapatıyor %>
+                    <button class="btn btn-primary" id="sidebarToggle" aria-label="Menüyü aç/kapat">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <div class="ms-auto d-flex align-items-center">
+                        <%# kullanici, middleware/locals.js'ten geliyor %>
+                        <%# d-none d-sm-inline: çok küçük ekranlarda adı gizle, yer kaplamasın %>
+                        <span class="me-3 d-none d-sm-inline">
+                            <i class="fa fa-user me-1"></i><%= kullanici.adSoyad %>
+                            <span class="badge bg-secondary ms-1"><%= kullanici.rol %></span>
+                        </span>
+                        <a href="/auth/cikis" class="btn btn-outline-danger btn-sm">
+                            <i class="fa fa-sign-out-alt me-1"></i>Çıkış
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Buradan sonrası her sayfanın kendi içeriği -->
+            <div class="container-fluid p-4">

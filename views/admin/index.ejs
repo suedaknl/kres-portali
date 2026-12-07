@@ -1,0 +1,46 @@
+<%- include('partials/ust') %>
+
+<h1 class="mb-4">Hoş geldin, <%= kullanici.adSoyad %> 👋</h1>
+
+<%# Bootstrap grid: büyük ekranda yan yana 3 kart (col-md-4), küçükte alt alta %>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-primary h-100">
+            <div class="card-body d-flex align-items-center">
+                <i class="fa fa-newspaper fa-3x text-primary me-3"></i>
+                <div>
+                    <h2 class="mb-0"><%= haberSayisi %></h2>
+                    <span class="text-muted">Haber</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-success h-100">
+            <div class="card-body d-flex align-items-center">
+                <i class="fa fa-bullhorn fa-3x text-success me-3"></i>
+                <div>
+                    <h2 class="mb-0"><%= duyuruSayisi %></h2>
+                    <span class="text-muted">Duyuru</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%# Kullanıcı sayısını sadece yönetici görsün %>
+    <% if (kullanici.rol === 'yonetici') { %>
+        <div class="col-md-4">
+            <div class="card border-warning h-100">
+                <div class="card-body d-flex align-items-center">
+                    <i class="fa fa-users fa-3x text-warning me-3"></i>
+                    <div>
+                        <h2 class="mb-0"><%= kullaniciSayisi %></h2>
+                        <span class="text-muted">Kullanıcı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/alt') %>
