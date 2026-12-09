@@ -8,6 +8,9 @@ const baglan = require('./config/db');
 const configSession = require('./middleware/config_Session');
 const locals = require('./middleware/locals');
 
+// CSRF koruması (hocanın derste kullandığı paket)
+const csurf = require('csurf');
+
 const app = express();
 
 // Port artık .env'den geliyor; orada yoksa 3000 kullanılıyor
@@ -30,6 +33,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(configSession);
 app.use(locals);
 
+// CSRF koruması: session'dan SONRA gelmeli, çünkü token'ın gizli anahtarı session'da tutuluyor
+// Bundan sonra TÜM POST isteklerinde geçerli bir _csrf token'ı olması gerekiyor, yoksa istek reddedilir
+// locals'tan da sonra koyduk ki CSRF hatası olduğunda hata sayfasındaki menü kullanıcıyı bilsin
+app.use(csurf());
+
 // Rotalar
 const homeRoutes = require('./routes/homeRoutes');
 app.use('/', homeRoutes);
@@ -48,6 +56,30 @@ app.use('/admin', adminRoutes);
 // Veli sayfası: /veli
 const veliRoutes = require('./routes/veliRoutes');
 app.use('/veli', veliRoutes);
+
+// Hata yakalayıcı: 4 parametreli (hata, req, res, next) middleware Express'te özel anlam taşır
+// Controller'larda next(hata) dediğimizde ya da bir middleware hata fırlattığında buraya düşer
+// Tüm route'lardan SONRA, en sonda olmalı
+app.use((hata, req, res, next) => {
+  // csurf, token yoksa ya da yanlışsa bu kodla hata fırlatır
+  if (hata.code === 'EBADCSRFTOKEN') {
+    return res.status(403).render('hata', {
+      baslik: 'Geçersiz İstek',
+      aktif: '',
+      ikon: 'fa-shield-alt',
+      mesaj: 'Formun güvenlik süresi dolmuş ya da form başka bir siteden gönderilmiş. Sayfayı yenileyip tekrar deneyin.'
+    });
+  }
+
+  // Beklenmeyen diğer tüm hatalar
+  console.error(hata);
+  res.status(500).render('hata', {
+    baslik: 'Sunucu Hatası',
+    aktif: '',
+    ikon: 'fa-exclamation-triangle',
+    mesaj: 'Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.'
+  });
+});
 
 app.listen(PORT, () => {
   console.log(`Sunucu çalışıyor: http://localhost:${PORT}`);

@@ -10,6 +10,9 @@
         <a class="list-group-item list-group-item-action list-group-item-light p-3 <%= menu === 'icerikler' ? 'active' : '' %>" href="/admin/icerikler">
             <i class="fa fa-newspaper me-2"></i>Haber ve Duyurular
         </a>
+        <a class="list-group-item list-group-item-action list-group-item-light p-3 <%= menu === 'ekle' ? 'active' : '' %>" href="/admin/icerik/ekle">
+            <i class="fa fa-plus me-2"></i>Yeni İçerik
+        </a>
 
         <%# Kullanıcı yönetimi gibi sadece yöneticiye özel menüler buraya gelecek %>
         <% if (kullanici.rol === 'yonetici') { %>

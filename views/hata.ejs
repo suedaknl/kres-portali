@@ -1,0 +1,15 @@
+<%# Genel hata sayfası: index.js'teki hata yakalayıcı burayı kullanıyor %>
+<%# ikon, baslik ve mesaj her hata türü için farklı gönderiliyor %>
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<div class="container-xxl py-5">
+    <div class="container text-center py-5">
+        <i class="fa <%= ikon %> fa-4x text-primary mb-4"></i>
+        <h1 class="mb-3"><%= baslik %></h1>
+        <p class="mb-4"><%= mesaj %></p>
+        <a href="/" class="btn btn-primary rounded-pill px-4">Ana Sayfaya Dön</a>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

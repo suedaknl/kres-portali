@@ -1,0 +1,57 @@
+<%- include('partials/ust') %>
+
+<h1 class="mb-4"><%= baslik %></h1>
+
+<%# Hata mesajı varsa göster (boş başlık, aynı başlık gibi) %>
+<% if (mesaj) { %>
+    <div class="alert alert-<%= mesaj.sinif %>"><%= mesaj.metin %></div>
+<% } %>
+
+<div class="card" style="max-width: 800px;">
+    <div class="card-body">
+        <%# action: controller'dan geliyor (ekle ya da düzenle adresi) %>
+        <form action="<%= action %>" method="POST">
+            <%# CSRF token: bu olmadan form gönderilince "Geçersiz İstek" hatası alınır %>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <div class="mb-3">
+                <label for="baslik" class="form-label">Başlık <span class="text-danger">*</span></label>
+                <%# kayit.baslik || '': kayıt boşsa (yeni ekleme) kutu boş gelsin %>
+                <%# required: tarayıcı tarafı kontrol. Asıl kontrol sunucuda, modeldeki required kuralında %>
+                <input type="text" class="form-control" id="baslik" name="baslik" value="<%= kayit.baslik || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="ozet" class="form-label">Özet</label>
+                <input type="text" class="form-control" id="ozet" name="ozet" value="<%= kayit.ozet || '' %>" maxlength="200">
+                <div class="form-text">Listede başlığın altında görünen kısa açıklama.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="icerik" class="form-label">İçerik <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="icerik" name="icerik" rows="8" required><%= kayit.icerik || '' %></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label for="tur" class="form-label">Tür</label>
+                <%# Yönetici türü seçebilir, öğretmen sadece duyuru ekleyebilir %>
+                <% if (kullanici.rol === 'yonetici') { %>
+                    <select class="form-select" id="tur" name="tur">
+                        <%# Düzenlemede kayıtlı tür seçili gelsin %>
+                        <option value="haber" <%= kayit.tur === 'haber' ? 'selected' : '' %>>Haber (sitede herkese açık)</option>
+                        <option value="duyuru" <%= kayit.tur === 'duyuru' ? 'selected' : '' %>>Duyuru (sadece velilere)</option>
+                    </select>
+                <% } else { %>
+                    <%# disabled: sadece bilgi amaçlı, forma dahil edilmez. Sunucu zaten duyuru olarak kaydediyor %>
+                    <input type="text" class="form-control" id="tur" value="Duyuru (sadece velilere)" disabled>
+                    <div class="form-text">Öğretmenler sadece duyuru ekleyebilir.</div>
+                <% } %>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Kaydet</button>
+            <a href="/admin/icerikler" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/alt') %>

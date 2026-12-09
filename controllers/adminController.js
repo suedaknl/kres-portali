@@ -31,12 +31,68 @@ exports.icerik_liste = async (req, res, next) => {
     // En yeniden eskiye sırala
     const icerikler = await Haber.find(filtre).sort({ createdAt: -1 });
 
+    // Ekleme/düzenleme sonrası gelen başarı mesajını al ve sil (bir kez gösterilsin)
+    // Girişteki hata mesajıyla aynı yöntem: redirect veri taşıyamadığı için session'la taşıyoruz
+    const mesaj = req.session.mesaj;
+    delete req.session.mesaj;
+
     res.render('admin/icerik-liste', {
       baslik: 'Haber ve Duyurular',
       menu: 'icerikler',
-      icerikler
+      icerikler,
+      mesaj
     });
   } catch (hata) {
+    next(hata);
+  }
+};
+
+// Yeni içerik formunu göster: GET /admin/icerik/ekle
+exports.get_icerikEkle = (req, res) => {
+  res.render('admin/icerik-form', {
+    baslik: 'Yeni İçerik',
+    menu: 'ekle',
+    kayit: {},                     // boş form (düzenlemede kayıtlı içerikle dolu gelecek)
+    action: '/admin/icerik/ekle',  // form nereye gönderilecek
+    mesaj: null
+  });
+};
+
+// Yeni içeriği kaydet: POST /admin/icerik/ekle
+exports.post_icerikEkle = async (req, res, next) => {
+  // Formdaki input'ların name değerleri req.body'de aynı adla geliyor
+  const { baslik, ozet, icerik, tur } = req.body;
+
+  // Sunucu tarafı yetki kontrolü:
+  // Öğretmenin formunda tür seçeneği yok, ama biri tarayıcıda formu kurcalayıp tur=haber gönderebilir
+  // Bu yüzden öğretmen ne gönderirse göndersin içerik duyuru olarak kaydedilir
+  const guvenliTur = req.session.kullanici.rol === 'ogretmen' ? 'duyuru' : tur;
+
+  try {
+    // create: modeldeki kuralları (required, enum) kontrol eder ve slug hook'unu çalıştırır
+    await Haber.create({ baslik, ozet, icerik, tur: guvenliTur });
+
+    req.session.mesaj = { metin: 'İçerik başarıyla eklendi.', sinif: 'success' };
+    res.redirect('/admin/icerikler');
+  } catch (hata) {
+    // Kullanıcının düzeltebileceği hatalar: formu yazdıklarıyla birlikte tekrar göster
+    // ValidationError: modeldeki bir kural sağlanmadı (örneğin başlık boş)
+    // 11000: unique kuralı çiğnendi (aynı başlık → aynı slug zaten var)
+    if (hata.name === 'ValidationError' || hata.code === 11000) {
+      const metin = hata.code === 11000
+        ? 'Bu başlıkla bir içerik zaten var. Lütfen farklı bir başlık yazın.'
+        : Object.values(hata.errors).map((e) => e.message).join(' '); // modeldeki Türkçe mesajlar
+
+      return res.render('admin/icerik-form', {
+        baslik: 'Yeni İçerik',
+        menu: 'ekle',
+        kayit: req.body,  // yazılanlar kaybolmasın, form dolu gelsin
+        action: '/admin/icerik/ekle',
+        mesaj: { metin, sinif: 'danger' }
+      });
+    }
+
+    // Beklenmeyen hata: index.js'teki hata yakalayıcıya gönder
     next(hata);
   }
 };
