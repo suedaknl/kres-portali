@@ -6,7 +6,7 @@
     <a href="/admin/icerik/ekle" class="btn btn-primary"><i class="fa fa-plus me-1"></i>Yeni İçerik</a>
 </div>
 
-<%# Ekleme/düzenleme sonrası başarı mesajı %>
+<%# Ekleme/düzenleme/silme sonrası başarı mesajı %>
 <% if (mesaj) { %>
     <div class="alert alert-<%= mesaj.sinif %>"><%= mesaj.metin %></div>
 <% } %>
@@ -48,7 +48,19 @@
                                     <i class="fa fa-eye"></i>
                                 </a>
                             <% } %>
-                            <%# Düzenle ve Sil butonları bir sonraki parçada gelecek %>
+
+                            <%# Düzenle: normal link, düzenleme formunu açar (GET) %>
+                            <a href="/admin/icerik/duzenle/<%= icerik._id %>" class="btn btn-sm btn-primary" title="Düzenle">
+                                <i class="fa fa-edit"></i>
+                            </a>
+
+                            <%# Sil: doğrudan silmez, onay penceresini (modal) açar %>
+                            <%# data-id ve data-baslik: pencereye hangi kaydın silineceğini taşır %>
+                            <button type="button" class="btn btn-sm btn-danger" title="Sil"
+                                    data-bs-toggle="modal" data-bs-target="#silModal"
+                                    data-id="<%= icerik._id %>" data-baslik="<%= icerik.baslik %>">
+                                <i class="fa fa-trash"></i>
+                            </button>
                         </td>
                     </tr>
                 <% }) %>
@@ -56,5 +68,49 @@
         </table>
     </div>
 <% } %>
+
+<%# Silme onay penceresi (modal). Sayfada tek bir tane var, tüm Sil butonları bunu açıyor %>
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="silModalBaslik" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <%# Hocanın önerdiği güvenli silme: GET link değil, POST form %>
+            <form action="/admin/icerik/sil" method="POST">
+                <%# CSRF token: bu olmadan silme isteği reddedilir %>
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <%# Silinecek kaydın id'si: aşağıdaki JavaScript dolduruyor %>
+                <input type="hidden" name="id" id="silId">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="silModalBaslik">Silme Onayı</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-1"><strong id="silBaslik"></strong></p>
+                    <p class="mb-0 text-danger">Bu içeriği silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-danger"><i class="fa fa-trash me-1"></i>Evet, Sil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pencere açılırken hangi Sil butonuna basıldığını bul ve bilgilerini pencereye aktar
+    // Hoca bunu jQuery ile yapmıştı; burada jQuery olmadan, Bootstrap'in kendi olayıyla yapıyoruz
+    const silModal = document.getElementById('silModal');
+
+    // 'show.bs.modal': Bootstrap, pencere açılmadan hemen önce bu olayı tetikler
+    silModal.addEventListener('show.bs.modal', (olay) => {
+        // relatedTarget: pencereyi açan buton (tıklanan Sil butonu)
+        const buton = olay.relatedTarget;
+
+        // Butonun data-id ve data-baslik değerlerini oku, formdaki gizli input'a ve başlığa yaz
+        document.getElementById('silId').value = buton.dataset.id;
+        document.getElementById('silBaslik').textContent = buton.dataset.baslik;
+    });
+</script>
 
 <%- include('partials/alt') %>

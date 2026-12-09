@@ -19,11 +19,21 @@ router.use(isAuth, rolKontrol('yonetici', 'ogretmen'));
 router.get('/', adminController.anasayfa);
 
 // Haber ve duyuru listesi: /admin/icerikler
-router.get('/icerikler', adminController.icerik_liste);
+// csrf: silme onay penceresindeki form bu sayfada olduğu için token gerekiyor
+router.get('/icerikler', csrf, adminController.icerik_liste);
 
 // Yeni içerik ekleme: /admin/icerik/ekle
 // POST'ta da csrf var: kayıt hatalı olursa formu tekrar gösteriyoruz ve formun yine token'a ihtiyacı oluyor
 router.get('/icerik/ekle', csrf, adminController.get_icerikEkle);
 router.post('/icerik/ekle', csrf, adminController.post_icerikEkle);
+
+// İçerik düzenleme: /admin/icerik/duzenle/6578abc...
+// :id → düzenlenecek kaydın veritabanındaki id'si, controller'da req.params.id ile okunuyor
+router.get('/icerik/duzenle/:id', csrf, adminController.get_icerikDuzenle);
+router.post('/icerik/duzenle/:id', csrf, adminController.post_icerikDuzenle);
+
+// İçerik silme: sadece POST (hocanın önerdiği güvenli yöntem)
+// Silinecek kaydın id'si adreste değil, formun içinde gizli input olarak geliyor (req.body.id)
+router.post('/icerik/sil', adminController.post_icerikSil);
 
 module.exports = router;
