@@ -13,6 +13,9 @@
         <a class="list-group-item list-group-item-action list-group-item-light p-3 <%= menu === 'ekle' ? 'active' : '' %>" href="/admin/icerik/ekle">
             <i class="fa fa-plus me-2"></i>Yeni İçerik
         </a>
+        <a class="list-group-item list-group-item-action list-group-item-light p-3 <%= menu === 'galeri' ? 'active' : '' %>" href="/admin/galeri">
+            <i class="fa fa-images me-2"></i>Galeri
+        </a>
 
         <%# Kullanıcı yönetimi gibi sadece yöneticiye özel menüler buraya gelecek %>
         <% if (kullanici.rol === 'yonetici') { %>

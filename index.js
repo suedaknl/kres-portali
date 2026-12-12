@@ -23,9 +23,11 @@ baglan();
 app.set('view engine', 'ejs');
 
 // public klasöründeki dosyalar (css, resim, js) doğrudan erişilebilir olsun
+// DİKKAT: uploads klasörü burada YOK → galeri fotoğrafları herkese açık değil
 app.use(express.static('public'));
 
 // Formdan gelen verileri (email, şifre) okuyabilmek için. Bu olmadan req.body boş gelir
+// (Dosya yükleyen formları bu okuyamaz; onları multer okuyor → middleware/upload.js)
 app.use(express.urlencoded({ extended: true }));
 
 // Session ve locals, rotalardan ÖNCE gelmeli ki her rota bunları kullanabilsin
@@ -56,6 +58,10 @@ app.use('/admin', adminRoutes);
 // Veli sayfası: /veli
 const veliRoutes = require('./routes/veliRoutes');
 app.use('/veli', veliRoutes);
+
+// Galeri (sadece giriş yapanlar): /galeri, /galeri/dosya/...
+const galeriRoutes = require('./routes/galeriRoutes');
+app.use('/galeri', galeriRoutes);
 
 // Hata yakalayıcı: 4 parametreli (hata, req, res, next) middleware Express'te özel anlam taşır
 // Controller'larda next(hata) dediğimizde ya da bir middleware hata fırlattığında buraya düşer

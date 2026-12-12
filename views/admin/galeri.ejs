@@ -1,0 +1,80 @@
+<%- include('partials/ust') %>
+
+<h1 class="mb-4">Galeri</h1>
+
+<%# Yükleme sonrası mesaj %>
+<% if (mesaj) { %>
+    <div class="alert alert-<%= mesaj.sinif %>"><%= mesaj.metin %></div>
+<% } %>
+
+<%# ---------- Yükleme formu ---------- %>
+<div class="card mb-5" style="max-width: 800px;">
+    <div class="card-body">
+        <h5 class="card-title mb-3"><i class="fa fa-upload me-2"></i>Fotoğraf Yükle</h5>
+
+        <%# enctype="multipart/form-data": dosya gönderen formlar için ZORUNLU. Bu olmadan dosya gitmez %>
+        <%# CSRF token neden adreste (?_csrf=)? Hocanın 5. sunumdaki 43. slaytı: %>
+        <%#   csurf, token'ı multer çalışmadan ÖNCE kontrol ediyor. O anda dosyalı formun içi henüz okunmamış olduğu için %>
+        <%#   gizli input'taki token görülemiyor. Adresteki (query string) token ise her zaman okunabiliyor %>
+        <form action="/admin/galeri/yukle?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="album" class="form-label">Albüm <span class="text-danger">*</span></label>
+                <%# list="albumListesi": yazarken mevcut albümleri öneri olarak gösterir; yeni ad da yazılabilir %>
+                <input type="text" class="form-control" id="album" name="album" list="albumListesi" placeholder="Örnek: Yılbaşı Şenliği" required>
+                <datalist id="albumListesi">
+                    <%# Object.keys: albumler nesnesindeki albüm adlarını liste olarak verir %>
+                    <% Object.keys(albumler).forEach((ad) => { %>
+                        <option value="<%= ad %>">
+                    <% }) %>
+                </datalist>
+            </div>
+
+            <div class="mb-3">
+                <label for="fotograflar" class="form-label">Fotoğraflar <span class="text-danger">*</span></label>
+                <%# multiple: birden fazla dosya seçilebilir. accept="image/*": seçim penceresinde sadece resimler görünür %>
+                <%# name="fotograflar": multer'daki array('fotograflar') ile aynı olmalı %>
+                <input type="file" class="form-control" id="fotograflar" name="fotograflar" multiple accept="image/*" required>
+                <div class="form-text">Tek seferde en fazla 10 fotoğraf, her biri en fazla 5 MB.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fa fa-upload me-1"></i>Yükle</button>
+        </form>
+    </div>
+</div>
+
+<%# ---------- Albümler ---------- %>
+<% if (Object.keys(albumler).length === 0) { %>
+    <p class="text-muted">Henüz fotoğraf yüklenmemiş.</p>
+<% } %>
+
+<%# Her albüm için bir başlık ve altında fotoğrafları %>
+<% Object.keys(albumler).forEach((albumAdi) => { %>
+    <h4 class="mb-3">
+        <i class="fa fa-folder-open text-warning me-2"></i><%= albumAdi %>
+        <span class="badge bg-secondary fs-6"><%= albumler[albumAdi].length %></span>
+    </h4>
+
+    <%# Bootstrap grid: büyük ekranda yan yana 6, orta ekranda 4, küçükte 2 fotoğraf %>
+    <div class="row g-3 mb-5">
+        <% albumler[albumAdi].forEach((foto) => { %>
+            <div class="col-6 col-md-3 col-lg-2">
+                <div class="card h-100">
+                    <%# Fotoğraf korumalı route'tan geliyor: /galeri/dosya/... (isAuth kontrol ediyor) %>
+                    <%# object-fit: cover → farklı boyuttaki fotoğraflar kare alana kırpılarak sığar %>
+                    <img src="/galeri/dosya/<%= foto.dosyaAdi %>" class="card-img-top" alt="<%= albumAdi %>" style="height: 140px; object-fit: cover;">
+                    <div class="card-body p-2 d-flex justify-content-between align-items-center">
+                        <small class="text-muted"><%= foto.createdAt.toLocaleDateString('tr-TR') %></small>
+                        <%# Silme: küçük bir POST formu. onsubmit'teki confirm, tarayıcının "Emin misiniz?" penceresini açar %>
+                        <form action="/admin/galeri/sil" method="POST" onsubmit="return confirm('Bu fotoğraf silinsin mi?');">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <input type="hidden" name="id" value="<%= foto._id %>">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil"><i class="fa fa-trash"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% }) %>
+
+<%- include('partials/alt') %>

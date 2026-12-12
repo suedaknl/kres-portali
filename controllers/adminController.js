@@ -1,6 +1,12 @@
 const mongoose = require('mongoose');
+const path = require('path');
+const fs = require('fs');
 const Haber = require('../models/Haber');
 const Kullanici = require('../models/Kullanici');
+const Fotograf = require('../models/Fotograf');
+
+// Galeri fotoğraflarının diskteki klasörü (middleware/upload.js ile aynı)
+const galeriKlasoru = path.join(__dirname, '..', 'uploads', 'galeri');
 
 // ---------- Yardımcı fonksiyonlar ----------
 
@@ -15,6 +21,9 @@ const bulunamadi = (res) => res.status(404).render('hata', {
   ikon: 'fa-search',
   mesaj: 'Aradığınız içerik bulunamadı. Silinmiş ya da adres yanlış olabilir.'
 });
+
+// Diskteki fotoğraf dosyasını sil (dosya zaten yoksa hata vermesin)
+const dosyaSil = (dosyaAdi) => fs.promises.unlink(path.join(galeriKlasoru, dosyaAdi)).catch(() => {});
 
 // ---------- Panel ----------
 
@@ -223,6 +232,92 @@ exports.post_icerikSil = async (req, res, next) => {
 
     req.session.mesaj = { metin: `"${kayit.baslik}" silindi.`, sinif: 'success' };
     res.redirect('/admin/icerikler');
+  } catch (hata) {
+    next(hata);
+  }
+};
+
+// ---------- Galeri ----------
+
+// Galeri yönetimi: GET /admin/galeri
+exports.galeri_liste = async (req, res, next) => {
+  try {
+    // Tüm fotoğraflar, en yeniden eskiye
+    const fotograflar = await Fotograf.find().sort({ createdAt: -1 });
+
+    // Fotoğrafları albüm adına göre grupla:
+    // { "Yılbaşı Şenliği": [foto1, foto2], "Bahar Pikniği": [foto3] }
+    const albumler = {};
+    fotograflar.forEach((foto) => {
+      if (!albumler[foto.album]) albumler[foto.album] = []; // bu albüm ilk kez görülüyorsa boş liste aç
+      albumler[foto.album].push(foto);
+    });
+
+    // Yükleme sonrası gelen mesajı al ve sil (bir kez gösterilsin)
+    const mesaj = req.session.mesaj;
+    delete req.session.mesaj;
+
+    res.render('admin/galeri', {
+      baslik: 'Galeri',
+      menu: 'galeri',
+      albumler,
+      mesaj
+    });
+  } catch (hata) {
+    next(hata);
+  }
+};
+
+// Fotoğraf yükle: POST /admin/galeri/yukle
+// Buraya gelindiğinde multer (middleware/upload.js) dosyaları diske kaydetmiş oluyor
+// req.files: kaydedilen dosyaların listesi, req.body: formdaki metin alanları (albüm adı)
+exports.post_galeriYukle = async (req, res, next) => {
+  const album = (req.body.album || '').trim();
+  const dosyalar = req.files || [];
+
+  try {
+    if (dosyalar.length === 0) {
+      req.session.mesaj = { metin: 'Lütfen en az bir fotoğraf seçin.', sinif: 'danger' };
+      return res.redirect('/admin/galeri');
+    }
+
+    // Her dosya için veritabanına bir kayıt oluştur
+    // insertMany: birden fazla kaydı tek seferde ekler
+    await Fotograf.insertMany(dosyalar.map((dosya) => ({
+      album,
+      dosyaAdi: dosya.filename,                   // multer'ın verdiği yeni ad
+      yukleyenAd: req.session.kullanici.adSoyad
+    })));
+
+    req.session.mesaj = { metin: `${dosyalar.length} fotoğraf "${album}" albümüne yüklendi.`, sinif: 'success' };
+    res.redirect('/admin/galeri');
+  } catch (hata) {
+    // Veritabanına yazılamadıysa diske kaydedilen dosyalar boşta kalmasın, sil
+    await Promise.all(dosyalar.map((dosya) => dosyaSil(dosya.filename)));
+
+    if (hata.name === 'ValidationError') {
+      req.session.mesaj = { metin: 'Albüm adı zorunludur.', sinif: 'danger' };
+      return res.redirect('/admin/galeri');
+    }
+    next(hata);
+  }
+};
+
+// Fotoğraf sil: POST /admin/galeri/sil
+exports.post_fotografSil = async (req, res, next) => {
+  try {
+    const { id } = req.body;
+    if (!mongoose.Types.ObjectId.isValid(id)) return bulunamadi(res);
+
+    const foto = await Fotograf.findById(id);
+    if (!foto) return bulunamadi(res);
+
+    // Önce veritabanından, sonra diskten sil
+    await foto.deleteOne();
+    await dosyaSil(foto.dosyaAdi);
+
+    req.session.mesaj = { metin: 'Fotoğraf silindi.', sinif: 'success' };
+    res.redirect('/admin/galeri');
   } catch (hata) {
     next(hata);
   }
