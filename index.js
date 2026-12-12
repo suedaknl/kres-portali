@@ -2,11 +2,17 @@
 require('dotenv').config();
 
 const express = require('express');
+const http = require('http');                 // Node.js'in kendi HTTP sunucusu
+const { Server } = require('socket.io');      // Online kullanıcı sayısı için (WebSocket)
 const baglan = require('./config/db');
+const socketAyarla = require('./config/socket');
 
 // Session ayarları ve tüm sayfalara ortak değişkenler (middleware klasöründen)
 const configSession = require('./middleware/config_Session');
 const locals = require('./middleware/locals');
+
+// Ziyaretçi sayacı
+const ziyaretSayaci = require('./middleware/ziyaretSayaci');
 
 // CSRF koruması (hocanın derste kullandığı paket)
 const csurf = require('csurf');
@@ -24,6 +30,7 @@ app.set('view engine', 'ejs');
 
 // public klasöründeki dosyalar (css, resim, js) doğrudan erişilebilir olsun
 // DİKKAT: uploads klasörü burada YOK → galeri fotoğrafları herkese açık değil
+// static, ziyaretçi sayacından ÖNCE olduğu için css/resim istekleri sayaca hiç uğramıyor
 app.use(express.static('public'));
 
 // Formdan gelen verileri (email, şifre) okuyabilmek için. Bu olmadan req.body boş gelir
@@ -34,6 +41,10 @@ app.use(express.urlencoded({ extended: true }));
 // Sıra önemli: locals, session'daki kullanıcıyı okuduğu için session'dan sonra gelmeli
 app.use(configSession);
 app.use(locals);
+
+// Ziyaretçi sayacı: session'dan SONRA (ziyaretçinin sayılıp sayılmadığını session'da tutuyor)
+// csurf'ten ÖNCE: CSRF hatası olsa bile hata sayfasının footer'ı sayıları gösterebilsin
+app.use(ziyaretSayaci);
 
 // CSRF koruması: session'dan SONRA gelmeli, çünkü token'ın gizli anahtarı session'da tutuluyor
 // Bundan sonra TÜM POST isteklerinde geçerli bir _csrf token'ı olması gerekiyor, yoksa istek reddedilir
@@ -87,6 +98,13 @@ app.use((hata, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
+// Sunucuyu başlat
+// Eskiden app.listen kullanıyorduk. Socket.io'nun Express ile AYNI sunucuya bağlanabilmesi için
+// sunucuyu http.createServer ile kendimiz oluşturup ikisine de veriyoruz
+const sunucu = http.createServer(app);
+const io = new Server(sunucu);
+socketAyarla(io); // online kullanıcı sayma mantığı (config/socket.js)
+
+sunucu.listen(PORT, () => {
   console.log(`Sunucu çalışıyor: http://localhost:${PORT}`);
 });

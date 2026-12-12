@@ -7,6 +7,20 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Template JS (yan menüyü açıp kapatan kod) -->
     <script src="/panel/js/scripts.js"></script>
+
+    <!-- Socket.io: online kullanıcı sayısı (sitedeki footer ile aynı kod) -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Sunucuyla açık kalan bağlantıyı kur
+        const socket = io();
+
+        // Sayı değiştiğinde sayfadaki .online-sayisi alanlarını güncelle
+        socket.on('onlineSayisi', (sayi) => {
+            document.querySelectorAll('.online-sayisi').forEach((alan) => {
+                alan.textContent = sayi;
+            });
+        });
+    </script>
 </body>
 
 </html>

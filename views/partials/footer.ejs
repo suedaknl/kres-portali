@@ -37,6 +37,18 @@
                             Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
                             <br>Distributed By: <a class="border-bottom" href="https://themewagon.com" target="_blank">ThemeWagon</a>
                         </div>
+
+                        <%# Ziyaretçi sayacı ve online kullanıcı sayısı %>
+                        <div class="col-md-6 text-center text-md-end">
+                            <%# locals.ziyaret: değişken tanımlı değilse hata vermesin diye "locals." ile kontrol ediyoruz %>
+                            <%# (örneğin ziyaret sayacının kendisinde hata olursa hata sayfası yine de açılabilsin) %>
+                            <% if (locals.ziyaret) { %>
+                                <span class="me-3"><i class="fa fa-chart-bar me-1"></i>Toplam ziyaret: <%= ziyaret.toplam %></span>
+                                <span class="me-3"><i class="fa fa-calendar-day me-1"></i>Bugün: <%= ziyaret.bugun %></span>
+                            <% } %>
+                            <%# online-sayisi: aşağıdaki JavaScript bu alanı canlı olarak günceller %>
+                            <span><i class="fa fa-circle text-success me-1" style="font-size: 0.6rem;"></i><span class="online-sayisi">…</span> kişi çevrimiçi</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -54,6 +66,20 @@
     <script src="/lib/waypoints/waypoints.min.js"></script>
     <script src="/lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="/js/main.js"></script>
+
+    <!-- Socket.io: bu dosyayı sunucudaki socket.io paketi otomatik sunuyor, ayrıca indirmemize gerek yok -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Sunucuyla açık kalan bağlantıyı (WebSocket) kur → sunucuda online sayısı 1 artar
+        const socket = io();
+
+        // Sunucu 'onlineSayisi' gönderdiğinde (biri girdiğinde ya da çıktığında) sayfadaki sayıyı güncelle
+        socket.on('onlineSayisi', (sayi) => {
+            document.querySelectorAll('.online-sayisi').forEach((alan) => {
+                alan.textContent = sayi;
+            });
+        });
+    </script>
 </body>
 
 </html>

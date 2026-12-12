@@ -2,6 +2,48 @@
 
 <h1 class="mb-4">Hoş geldin, <%= kullanici.adSoyad %> 👋</h1>
 
+<%# ---------- Site istatistikleri ---------- %>
+<h5 class="text-muted mb-3">Site</h5>
+<div class="row g-4 mb-5">
+    <%# Online sayısı canlı güncellenir (alt.ejs'teki Socket.io kodu) %>
+    <div class="col-md-4">
+        <div class="card border-success h-100">
+            <div class="card-body d-flex align-items-center">
+                <i class="fa fa-signal fa-3x text-success me-3"></i>
+                <div>
+                    <h2 class="mb-0 online-sayisi">…</h2>
+                    <span class="text-muted">Şu an çevrimiçi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%# Ziyaret sayıları ziyaretSayaci middleware'inden geliyor (res.locals.ziyaret) %>
+    <div class="col-md-4">
+        <div class="card border-info h-100">
+            <div class="card-body d-flex align-items-center">
+                <i class="fa fa-calendar-day fa-3x text-info me-3"></i>
+                <div>
+                    <h2 class="mb-0"><%= ziyaret.bugun %></h2>
+                    <span class="text-muted">Bugünkü ziyaret</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-secondary h-100">
+            <div class="card-body d-flex align-items-center">
+                <i class="fa fa-chart-bar fa-3x text-secondary me-3"></i>
+                <div>
+                    <h2 class="mb-0"><%= ziyaret.toplam %></h2>
+                    <span class="text-muted">Toplam ziyaret</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%# ---------- İçerik istatistikleri ---------- %>
+<h5 class="text-muted mb-3">İçerik</h5>
 <%# Bootstrap grid: büyük ekranda yan yana 3 kart (col-md-4), küçükte alt alta %>
 <div class="row g-4">
     <div class="col-md-4">
