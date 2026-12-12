@@ -1,0 +1,64 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<!-- Sayfa başlığı: giriş yapan kişinin adıyla -->
+<div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-4 text-white animated slideInDown mb-3">Hoş geldiniz, <%= kullanici.adSoyad %></h1>
+        <p class="text-white fs-5 mb-0">Duyurularımızı ve çocuklarımızın etkinlik fotoğraflarını buradan takip edebilirsiniz.</p>
+    </div>
+</div>
+
+<!-- Duyurular -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <h2 class="mb-4"><i class="fa fa-bullhorn text-primary me-2"></i>Duyurular</h2>
+
+        <% if (duyurular.length === 0) { %>
+            <p>Şu an güncel bir duyuru bulunmuyor.</p>
+        <% } %>
+
+        <div class="row g-4">
+            <% duyurular.forEach((duyuru) => { %>
+                <div class="col-12 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="bg-light rounded p-4">
+                        <small class="text-primary">
+                            <i class="fa fa-calendar-alt me-2"></i><%= duyuru.createdAt.toLocaleDateString('tr-TR') %>
+                        </small>
+                        <h4 class="mt-2 mb-2"><%= duyuru.baslik %></h4>
+                        <%# white-space: pre-line → öğretmenin yazarken bastığı Enter'lar (alt satırlar) korunur %>
+                        <p class="mb-0" style="white-space: pre-line;"><%= duyuru.icerik %></p>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+<!-- Son fotoğraflar -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0"><i class="fa fa-images text-primary me-2"></i>Son Fotoğraflar</h2>
+            <a href="/galeri" class="btn btn-primary rounded-pill px-4">Tüm Galeri <i class="fa fa-arrow-right ms-2"></i></a>
+        </div>
+
+        <% if (sonFotograflar.length === 0) { %>
+            <p>Henüz fotoğraf eklenmemiş.</p>
+        <% } %>
+
+        <div class="row g-3">
+            <% sonFotograflar.forEach((foto) => { %>
+                <div class="col-6 col-md-3">
+                    <%# Önizlemeye tıklayınca tüm galeriye gider %>
+                    <a href="/galeri">
+                        <img src="/galeri/dosya/<%= foto.dosyaAdi %>" class="img-fluid rounded w-100"
+                             style="height: 160px; object-fit: cover;" alt="<%= foto.album %>">
+                    </a>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,84 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<!-- Sayfa başlığı -->
+<div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-2 text-white animated slideInDown mb-4">Galeri</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Galeri</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-xxl py-5">
+    <div class="container">
+
+        <% if (Object.keys(albumler).length === 0) { %>
+            <p class="text-center">Henüz fotoğraf eklenmemiş.</p>
+        <% } %>
+
+        <%# Her albüm için başlık ve altında fotoğraflar %>
+        <% Object.keys(albumler).forEach((albumAdi) => { %>
+            <h2 class="mb-4">
+                <i class="fa fa-images text-primary me-2"></i><%= albumAdi %>
+                <small class="text-muted fs-5">(<%= albumler[albumAdi].length %> fotoğraf)</small>
+            </h2>
+
+            <%# Bootstrap grid: büyük ekranda yan yana 4, orta ekranda 3, küçükte 2 fotoğraf %>
+            <div class="row g-3 mb-5">
+                <% albumler[albumAdi].forEach((foto) => { %>
+                    <div class="col-6 col-md-4 col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                        <%# Fotoğrafa tıklayınca büyük hâli açılır (lightbox) %>
+                        <%# data-bs-toggle + data-bs-target: Bootstrap'e "tıklanınca bu pencereyi aç" der %>
+                        <%# data-src ve data-album: pencereye hangi fotoğrafın gösterileceğini taşır %>
+                        <img src="/galeri/dosya/<%= foto.dosyaAdi %>"
+                             class="img-fluid rounded w-100"
+                             style="height: 200px; object-fit: cover; cursor: pointer;"
+                             alt="<%= albumAdi %>"
+                             data-bs-toggle="modal" data-bs-target="#fotoModal"
+                             data-src="/galeri/dosya/<%= foto.dosyaAdi %>"
+                             data-album="<%= albumAdi %>">
+                    </div>
+                <% }) %>
+            </div>
+        <% }) %>
+
+    </div>
+</div>
+
+<%# Lightbox penceresi: sayfada tek bir tane var, tüm fotoğraflar bunu açıyor %>
+<%# modal-xl: geniş pencere, modal-dialog-centered: ekranın ortasında %>
+<div class="modal fade" id="fotoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content bg-dark">
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-white" id="fotoModalBaslik"></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body text-center pt-0">
+                <img id="fotoModalResim" src="" class="img-fluid rounded" style="max-height: 80vh;" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Admin panelindeki silme penceresiyle AYNI yöntem:
+    // pencere açılmadan hemen önce hangi fotoğrafa tıklandığını bul ve büyük hâlini pencereye koy
+    const fotoModal = document.getElementById('fotoModal');
+
+    fotoModal.addEventListener('show.bs.modal', (olay) => {
+        // relatedTarget: pencereyi açan eleman (tıklanan fotoğraf)
+        const foto = olay.relatedTarget;
+
+        document.getElementById('fotoModalResim').src = foto.dataset.src;
+        document.getElementById('fotoModalResim').alt = foto.dataset.album;
+        document.getElementById('fotoModalBaslik').textContent = foto.dataset.album;
+    });
+</script>
+
+<%- include('partials/footer') %>
