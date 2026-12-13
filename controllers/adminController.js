@@ -322,3 +322,102 @@ exports.post_fotografSil = async (req, res, next) => {
     next(hata);
   }
 };
+
+// ---------- Kullanıcı yönetimi (sadece yönetici) ----------
+
+// Kullanıcı listesi: GET /admin/kullanicilar
+exports.kullanici_liste = async (req, res, next) => {
+  try {
+    // select('-sifre'): şifre alanını HİÇ getirme
+    // Şifreler hash'li olsa bile sayfaya hiç gelmemeleri en güvenlisi (gerekmeyen veriyi taşımıyoruz)
+    // sort: önce role, sonra ada göre alfabetik
+    const kullanicilar = await Kullanici.find().select('-sifre').sort({ rol: 1, adSoyad: 1 });
+
+    // Ekleme/silme sonrası mesajı al ve sil (bir kez gösterilsin)
+    const mesaj = req.session.mesaj;
+    delete req.session.mesaj;
+
+    res.render('admin/kullanici-liste', {
+      baslik: 'Kullanıcılar',
+      menu: 'kullanicilar',
+      kullanicilar,
+      mesaj
+    });
+  } catch (hata) {
+    next(hata);
+  }
+};
+
+// Yeni kullanıcı formu: GET /admin/kullanici/ekle
+exports.get_kullaniciEkle = (req, res) => {
+  res.render('admin/kullanici-form', {
+    baslik: 'Yeni Kullanıcı',
+    menu: 'kullanicilar',
+    kayit: {},
+    mesaj: null
+  });
+};
+
+// Yeni kullanıcıyı kaydet: POST /admin/kullanici/ekle
+exports.post_kullaniciEkle = async (req, res, next) => {
+  const { adSoyad, email, sifre, sifreTekrar, rol } = req.body;
+
+  // Hata olursa formu tekrar gösteren yardımcı fonksiyon
+  // Şifreleri forma geri GÖNDERMİYORUZ (sayfa kaynağında görünmesin), kullanıcı tekrar yazar
+  const formuTekrarGoster = (metin) => res.render('admin/kullanici-form', {
+    baslik: 'Yeni Kullanıcı',
+    menu: 'kullanicilar',
+    kayit: { adSoyad, email, rol },
+    mesaj: { metin, sinif: 'danger' }
+  });
+
+  // Sunucu tarafı kontroller (tarayıcıdaki kontroller atlatılabileceği için)
+  if (!sifre || sifre.length < 6) {
+    return formuTekrarGoster('Şifre en az 6 karakter olmalıdır.');
+  }
+  if (sifre !== sifreTekrar) {
+    return formuTekrarGoster('Şifreler birbiriyle uyuşmuyor.');
+  }
+
+  try {
+    // create → Kullanici modelindeki pre('save') hook'u şifreyi bcrypt ile hash'leyip öyle kaydeder
+    // rol: modeldeki enum kuralı sadece 'yonetici', 'ogretmen', 'veli' değerlerine izin verir
+    await Kullanici.create({ adSoyad, email, sifre, rol });
+
+    req.session.mesaj = { metin: `${adSoyad} kullanıcısı eklendi.`, sinif: 'success' };
+    res.redirect('/admin/kullanicilar');
+  } catch (hata) {
+    // 11000: email alanı unique, aynı e-postayla ikinci kullanıcı olamaz
+    if (hata.code === 11000) {
+      return formuTekrarGoster('Bu e-posta adresiyle kayıtlı bir kullanıcı zaten var.');
+    }
+    // Modeldeki kurallardan biri sağlanmadı (boş ad, geçersiz rol gibi)
+    if (hata.name === 'ValidationError') {
+      return formuTekrarGoster(Object.values(hata.errors).map((e) => e.message).join(' '));
+    }
+    next(hata);
+  }
+};
+
+// Kullanıcı sil: POST /admin/kullanici/sil
+exports.post_kullaniciSil = async (req, res, next) => {
+  try {
+    const { id } = req.body;
+    if (!mongoose.Types.ObjectId.isValid(id)) return bulunamadi(res);
+
+    // Yönetici kendi hesabını silemez
+    // (Silebilseydi sistem yöneticisiz kalabilir, kimse panele giremezdi)
+    if (id === req.session.kullanici.id) {
+      req.session.mesaj = { metin: 'Kendi hesabınızı silemezsiniz.', sinif: 'danger' };
+      return res.redirect('/admin/kullanicilar');
+    }
+
+    const silinen = await Kullanici.findByIdAndDelete(id);
+    if (!silinen) return bulunamadi(res);
+
+    req.session.mesaj = { metin: `${silinen.adSoyad} kullanıcısı silindi.`, sinif: 'success' };
+    res.redirect('/admin/kullanicilar');
+  } catch (hata) {
+    next(hata);
+  }
+};

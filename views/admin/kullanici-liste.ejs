@@ -1,0 +1,96 @@
+<%- include('partials/ust') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Kullanıcılar</h1>
+    <a href="/admin/kullanici/ekle" class="btn btn-primary"><i class="fa fa-user-plus me-1"></i>Yeni Kullanıcı</a>
+</div>
+
+<%# Ekleme/silme sonrası mesaj %>
+<% if (mesaj) { %>
+    <div class="alert alert-<%= mesaj.sinif %>"><%= mesaj.metin %></div>
+<% } %>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+                <th>Rol</th>
+                <th>Kayıt Tarihi</th>
+                <th class="text-end">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% kullanicilar.forEach((k) => { %>
+                <tr>
+                    <td>
+                        <%= k.adSoyad %>
+                        <%# Giriş yapan yöneticinin kendi satırı %>
+                        <% if (k._id.toString() === kullanici.id) { %>
+                            <span class="badge bg-light text-dark border ms-1">Siz</span>
+                        <% } %>
+                    </td>
+                    <td><%= k.email %></td>
+                    <td>
+                        <%# Role göre farklı renkte etiket %>
+                        <% if (k.rol === 'yonetici') { %>
+                            <span class="badge bg-danger">Yönetici</span>
+                        <% } else if (k.rol === 'ogretmen') { %>
+                            <span class="badge bg-success">Öğretmen</span>
+                        <% } else { %>
+                            <span class="badge bg-primary">Veli</span>
+                        <% } %>
+                    </td>
+                    <td><%= k.createdAt.toLocaleDateString('tr-TR') %></td>
+                    <td class="text-end">
+                        <%# Kendi hesabına silme butonu gösterme (sunucu da ayrıca engelliyor) %>
+                        <% if (k._id.toString() !== kullanici.id) { %>
+                            <button type="button" class="btn btn-sm btn-danger" title="Sil"
+                                    data-bs-toggle="modal" data-bs-target="#silModal"
+                                    data-id="<%= k._id %>" data-ad="<%= k.adSoyad %>">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        <% } %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%# Silme onay penceresi (içerik listesindekiyle aynı yöntem) %>
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="silModalBaslik" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="/admin/kullanici/sil" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="id" id="silId">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="silModalBaslik">Kullanıcıyı Sil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-1"><strong id="silAd"></strong></p>
+                    <p class="mb-0 text-danger">Bu kullanıcı silinecek ve bir daha giriş yapamayacak. Emin misiniz?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-danger"><i class="fa fa-trash me-1"></i>Evet, Sil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pencere açılırken tıklanan butonun bilgilerini pencereye aktar
+    document.getElementById('silModal').addEventListener('show.bs.modal', (olay) => {
+        const buton = olay.relatedTarget;
+        document.getElementById('silId').value = buton.dataset.id;
+        document.getElementById('silAd').textContent = buton.dataset.ad;
+    });
+</script>
+
+<%- include('partials/alt') %>

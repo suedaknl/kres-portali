@@ -17,9 +17,12 @@
             <i class="fa fa-images me-2"></i>Galeri
         </a>
 
-        <%# Kullanıcı yönetimi gibi sadece yöneticiye özel menüler buraya gelecek %>
+        <%# Sadece yöneticiye özel menüler (öğretmen bu linki hiç görmez) %>
+        <%# Link gizli olsa da asıl koruma route'taki rolKontrol('yonetici'): adresi elle yazan öğretmen de engellenir %>
         <% if (kullanici.rol === 'yonetici') { %>
-            <%# (sonraki adımlarda) %>
+            <a class="list-group-item list-group-item-action list-group-item-light p-3 <%= menu === 'kullanicilar' ? 'active' : '' %>" href="/admin/kullanicilar">
+                <i class="fa fa-users me-2"></i>Kullanıcılar
+            </a>
         <% } %>
 
         <a class="list-group-item list-group-item-action list-group-item-light p-3" href="/">

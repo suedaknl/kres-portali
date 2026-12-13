@@ -48,4 +48,13 @@ router.post('/galeri/yukle', galeriYukle, adminController.post_galeriYukle);
 // Fotoğraf silme (POST)
 router.post('/galeri/sil', adminController.post_fotografSil);
 
+// Kullanıcı yönetimi: SADECE yönetici
+// Yukarıdaki router.use zaten "yönetici ya da öğretmen" kontrolü yaptı
+// Buradaki rolKontrol('yonetici') bunu daha da daraltıyor → öğretmen bu sayfalara giremez
+// (Katmanlı kontrol: önce panele girebilir mi, sonra bu sayfaya girebilir mi)
+router.get('/kullanicilar', rolKontrol('yonetici'), csrf, adminController.kullanici_liste);
+router.get('/kullanici/ekle', rolKontrol('yonetici'), csrf, adminController.get_kullaniciEkle);
+router.post('/kullanici/ekle', rolKontrol('yonetici'), csrf, adminController.post_kullaniciEkle);
+router.post('/kullanici/sil', rolKontrol('yonetici'), adminController.post_kullaniciSil);
+
 module.exports = router;

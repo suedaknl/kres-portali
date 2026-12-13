@@ -1,0 +1,52 @@
+<%- include('partials/ust') %>
+
+<h1 class="mb-4">Yeni Kullanıcı</h1>
+
+<% if (mesaj) { %>
+    <div class="alert alert-<%= mesaj.sinif %>"><%= mesaj.metin %></div>
+<% } %>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <form action="/admin/kullanici/ekle" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <div class="mb-3">
+                <label for="adSoyad" class="form-label">Ad Soyad <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="adSoyad" name="adSoyad" value="<%= kayit.adSoyad || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">E-posta <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" value="<%= kayit.email || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="rol" class="form-label">Rol</label>
+                <select class="form-select" id="rol" name="rol">
+                    <option value="veli" <%= kayit.rol === 'veli' ? 'selected' : '' %>>Veli</option>
+                    <option value="ogretmen" <%= kayit.rol === 'ogretmen' ? 'selected' : '' %>>Öğretmen</option>
+                    <option value="yonetici" <%= kayit.rol === 'yonetici' ? 'selected' : '' %>>Yönetici</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="sifre" class="form-label">Şifre <span class="text-danger">*</span></label>
+                    <%# minlength: tarayıcı tarafı kontrol; asıl kontrol controller'da %>
+                    <input type="password" class="form-control" id="sifre" name="sifre" minlength="6" required>
+                    <div class="form-text">En az 6 karakter.</div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="sifreTekrar" class="form-label">Şifre (tekrar) <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="sifreTekrar" name="sifreTekrar" minlength="6" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Kaydet</button>
+            <a href="/admin/kullanicilar" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/alt') %>
