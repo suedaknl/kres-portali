@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<%# Arama motorları için site haritası (sitemaps.org standardı) %>
+<%# Her <url> bir sayfa: <loc> adresi, <lastmod> son güncellenme tarihi %>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<% sabitSayfalar.forEach((sayfa) => { %>
+    <url>
+        <loc><%= siteAdresi %><%= sayfa %></loc>
+    </url>
+<% }) %>
+<% haberler.forEach((haber) => { %>
+    <url>
+        <loc><%= siteAdresi %>/haberler/<%= haber.slug %></loc>
+        <%# toISOString().slice(0, 10) → "2026-12-13" biçiminde tarih %>
+        <lastmod><%= haber.updatedAt.toISOString().slice(0, 10) %></lastmod>
+    </url>
+<% }) %>
+</urlset>

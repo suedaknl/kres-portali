@@ -52,6 +52,7 @@ app.use(ziyaretSayaci);
 app.use(csurf());
 
 // Rotalar
+// (Hakkımızda, Sınıflarımız, İletişim ve site haritası da homeRoutes içinde)
 const homeRoutes = require('./routes/homeRoutes');
 app.use('/', homeRoutes);
 
@@ -73,6 +74,20 @@ app.use('/veli', veliRoutes);
 // Galeri (sadece giriş yapanlar): /galeri, /galeri/dosya/...
 const galeriRoutes = require('./routes/galeriRoutes');
 app.use('/galeri', galeriRoutes);
+
+// 404 - Sayfa bulunamadı
+// Yukarıdaki route'ların HİÇBİRİ isteğe uymadıysa istek buraya düşer
+// Bu yüzden tüm route'lardan SONRA, hata yakalayıcıdan ÖNCE olmalı
+// (Hoca derste app.use("*", ...) yazmıştı; bizim kullandığımız Express 5 sürümünde "*" hata verdiği için
+//  adres yazmadan app.use kullanıyoruz, anlamı aynı: "geriye kalan her istek")
+app.use((req, res) => {
+  res.status(404).render('hata', {
+    baslik: 'Sayfa Bulunamadı',
+    aktif: '',
+    ikon: 'fa-map-signs',
+    mesaj: 'Aradığınız sayfa bulunamadı. Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.'
+  });
+});
 
 // Hata yakalayıcı: 4 parametreli (hata, req, res, next) middleware Express'te özel anlam taşır
 // Controller'larda next(hata) dediğimizde ya da bir middleware hata fırlattığında buraya düşer

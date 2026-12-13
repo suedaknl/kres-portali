@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /veli
+Disallow: /galeri
+Disallow: /auth
+
+Sitemap: http://localhost:3000/sitemap.xml

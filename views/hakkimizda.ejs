@@ -1,0 +1,75 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-2 text-white animated slideInDown mb-4">Hakkımızda</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Hakkımızda</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<%# Tanıtım: Kider'ın "About" bölümü %>
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <h1 class="mb-4">Minik Adımlarla Büyük Öğrenmeler</h1>
+                <p>Minik Adımlar Kreşi, 2-6 yaş arası çocuklarımızın sevgi, güven ve keşif dolu bir ortamda büyümesi için kuruldu.</p>
+                <p>Oyun temelli eğitim anlayışımızla her çocuğun kendi hızında gelişmesini destekliyor; sosyal, duygusal ve bilişsel becerilerini birlikte güçlendiriyoruz.</p>
+                <p class="mb-0">Veli portalımız sayesinde aileler duyurularımızı ve çocuklarının günlük etkinlik fotoğraflarını güvenle takip edebiliyor.</p>
+            </div>
+            <div class="col-lg-6 about-img wow fadeInUp" data-wow-delay="0.5s">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <img class="img-fluid w-75 rounded-circle bg-light p-3" src="/img/about-1.jpg" alt="">
+                    </div>
+                    <div class="col-6 text-start" style="margin-top: -150px;">
+                        <img class="img-fluid w-100 rounded-circle bg-light p-3" src="/img/about-2.jpg" alt="">
+                    </div>
+                    <div class="col-6 text-end" style="margin-top: -150px;">
+                        <img class="img-fluid w-100 rounded-circle bg-light p-3" src="/img/about-3.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%# Değerlerimiz: üç kart %>
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Değerlerimiz</h1>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="bg-light rounded p-5 text-center h-100">
+                    <i class="fa fa-shield-alt fa-3x text-primary mb-4"></i>
+                    <h4 class="mb-3">Güven</h4>
+                    <p class="mb-0">Çocuklarınızın güvenliği ve mahremiyeti önceliğimiz. Fotoğraflar sadece velilerimize açık.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="bg-light rounded p-5 text-center h-100">
+                    <i class="fa fa-heart fa-3x text-primary mb-4"></i>
+                    <h4 class="mb-3">Sevgi</h4>
+                    <p class="mb-0">Her çocuğu kendi özellikleriyle kabul ediyor, sıcak bir aile ortamı sunuyoruz.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="bg-light rounded p-5 text-center h-100">
+                    <i class="fa fa-lightbulb fa-3x text-primary mb-4"></i>
+                    <h4 class="mb-3">Keşif</h4>
+                    <p class="mb-0">Merak eden, soru soran ve oyunla öğrenen çocuklar yetiştiriyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,97 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<div class="container-xxl py-5 page-header position-relative mb-5">
+    <div class="container py-5">
+        <h1 class="display-2 text-white animated slideInDown mb-4">Sınıflarımız</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Sınıflarımız</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<%# Sınıf kartları (Kider'ın "Classes" tasarımı) %>
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="/img/classes-1.jpg" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <h3 class="text-center mt-3 mb-3">Minikler</h3>
+                        <p class="text-center">Kreşle ilk tanışma. Uyum, temel öz bakım becerileri ve duyusal oyunlar.</p>
+                        <div class="row g-1">
+                            <div class="col-6"><div class="border-top border-3 border-primary pt-2"><h6 class="text-primary mb-1">Yaş:</h6><small>2-3 yaş</small></div></div>
+                            <div class="col-6"><div class="border-top border-3 border-success pt-2"><h6 class="text-success mb-1">Kontenjan:</h6><small>12 çocuk</small></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="/img/classes-2.jpg" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <h3 class="text-center mt-3 mb-3">Kelebekler</h3>
+                        <p class="text-center">Dil gelişimi, arkadaşlık ilişkileri, müzik ve sanat etkinlikleri.</p>
+                        <div class="row g-1">
+                            <div class="col-6"><div class="border-top border-3 border-primary pt-2"><h6 class="text-primary mb-1">Yaş:</h6><small>3-4 yaş</small></div></div>
+                            <div class="col-6"><div class="border-top border-3 border-success pt-2"><h6 class="text-success mb-1">Kontenjan:</h6><small>15 çocuk</small></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="classes-item">
+                    <div class="bg-light rounded-circle w-75 mx-auto p-3">
+                        <img class="img-fluid rounded-circle" src="/img/classes-3.jpg" alt="">
+                    </div>
+                    <div class="bg-light rounded p-4 pt-5 mt-n5">
+                        <h3 class="text-center mt-3 mb-3">Yıldızlar</h3>
+                        <p class="text-center">Okula hazırlık: dikkat, problem çözme, erken okuryazarlık ve matematik becerileri.</p>
+                        <div class="row g-1">
+                            <div class="col-6"><div class="border-top border-3 border-primary pt-2"><h6 class="text-primary mb-1">Yaş:</h6><small>4-6 yaş</small></div></div>
+                            <div class="col-6"><div class="border-top border-3 border-success pt-2"><h6 class="text-success mb-1">Kontenjan:</h6><small>18 çocuk</small></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%# Günlük program tablosu %>
+<div class="container-xxl py-5">
+    <div class="container" style="max-width: 800px;">
+        <div class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="mb-3">Günlük Programımız</h1>
+            <p>Tüm sınıflarımızda yaşa göre uyarlanan günlük akış</p>
+        </div>
+        <%# table-responsive: küçük ekranda yatay kaydırma %>
+        <div class="table-responsive wow fadeInUp" data-wow-delay="0.3s">
+            <table class="table table-striped align-middle">
+                <thead class="table-primary">
+                    <tr><th>Saat</th><th>Etkinlik</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>08:00 - 09:00</td><td>Karşılama ve serbest oyun</td></tr>
+                    <tr><td>09:00 - 09:30</td><td>Kahvaltı</td></tr>
+                    <tr><td>09:30 - 11:30</td><td>Oyun temelli eğitim etkinlikleri</td></tr>
+                    <tr><td>11:30 - 12:00</td><td>Bahçe ve açık hava oyunları</td></tr>
+                    <tr><td>12:00 - 13:00</td><td>Öğle yemeği</td></tr>
+                    <tr><td>13:00 - 14:30</td><td>Dinlenme ve uyku</td></tr>
+                    <tr><td>14:30 - 16:00</td><td>Sanat, müzik ve drama</td></tr>
+                    <tr><td>16:00 - 17:00</td><td>İkindi kahvaltısı ve veda</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
